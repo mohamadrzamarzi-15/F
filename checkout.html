@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پرداخت - مارکت‌پِرس</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ================= Header ================= -->
+<header>
+  <h1>مارکت‌پِرس</h1>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="main-nav">
+    <a href="index.html">خانه</a>
+    <a href="listings.html">فروشگاه</a>
+    <a href="checkout.html">پرداخت</a>
+    <a href="#contact">تماس با ما</a>
+  </nav>
+</header>
+
+<script>
+function toggleMenu(){
+  const nav = document.getElementById('main-nav');
+  nav.classList.toggle('active');
+}
+</script>
+<!-- ================= Hero Section ================= -->
+<section class="hero">
+  <h2>صفحه پرداخت</h2>
+  <p>فرم زیر را تکمیل کنید تا پرداخت شما با موفقیت انجام شود.</p>
+</section>
+<!-- ================= Checkout Form ================= -->
+<section class="checkout mb-20">
+  <form class="checkout-form" id="checkout-form">
+    <h3 class="text-center mb-20">جزئیات خریدار</h3>
+    <input type="text" id="name" placeholder="نام و نام خانوادگی" required>
+    <input type="email" id="email" placeholder="ایمیل" required>
+    <input type="text" id="phone" placeholder="شماره تلفن" required>
+    <input type="number" id="amount" placeholder="مبلغ (تومان)" required value="20000000" min="20000000">
+    <button type="submit">پرداخت</button>
+    <div id="message" class="checkout-message"></div>
+  </form>
+</section>
+<script>
+const form = document.getElementById('checkout-form');
+const messageDiv = document.getElementById('message');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const amount = parseInt(document.getElementById('amount').value);
+
+  if(!name || !email || !phone || isNaN(amount)){
+    alert("لطفاً تمام فیلدها را کامل کنید");
+    return;
+  }
+
+  if(amount < 20000000){
+    alert("حداقل مبلغ ۲۰,۰۰۰,۰۰۰ تومان است");
+    return;
+  }
+
+  messageDiv.innerText = "پرداخت شبیه‌سازی شد. تشکر از خرید شما!";
+});
+</script>
+<!-- ================= Payment Options ================= -->
+<section class="payment-methods mb-20">
+  <h3 class="text-center mb-20">روش پرداخت</h3>
+  <div class="grid">
+    <div class="card text-center cursor-pointer" onclick="selectGateway('zarinpal')">زرین‌پال</div>
+    <div class="card text-center cursor-pointer" onclick="selectGateway('idpay')">IDPay</div>
+    <div class="card text-center cursor-pointer" onclick="selectGateway('payir')">Pay.ir</div>
+  </div>
+</section>
+
+<script>
+let selectedGateway="";
+function selectGateway(gateway){
+  selectedGateway = gateway;
+  alert("درگاه " + gateway + " انتخاب شد (شبیه‌سازی)");
+}
+</script>
+<!-- ================= Order Summary ================= -->
+<section class="order-summary mb-20">
+  <h3 class="text-center mb-20">خلاصه سفارش</h3>
+  <div class="card p-15">
+    <p>محصول: وب‌سایت آماده نمونه</p>
+    <p>مبلغ: <span id="summary-amount">20,000,000 تومان</span></p>
+    <p>تعداد: 1</p>
+  </div>
+</section>
+
+<script>
+document.getElementById('amount').addEventListener('input', function(){
+  let val=parseInt(this.value)||20000000;
+  if(val<20000000) val=20000000;
+  document.getElementById('summary-amount').innerText = val.toLocaleString('fa-IR') + " تومان";
+});
+</script>
+<!-- ================= Support ================= -->
+<section class="support mb-20">
+  <h3 class="text-center mb-20">پشتیبانی</h3>
+  <p style="text-align:center;">در صورت مشکل با شماره ۰۹۱۲۳۴۵۶۷۸۹ تماس بگیرید یا از طریق فرم تماس پیام ارسال کنید.</p>
+</section>
+<!-- ================= Important Notes ================= -->
+<section class="notes mb-20">
+  <h3 class="text-center mb-20">نکات مهم</h3>
+  <ul style="max-width:600px;margin:auto;">
+    <li>حداقل مبلغ پرداخت ۲۰,۰۰۰,۰۰۰ تومان است.</li>
+    <li>فرم را با اطلاعات صحیح تکمیل کنید.</li>
+    <li>تمام تراکنش‌ها امن و رمزنگاری شده هستند.</li>
+  </ul>
+</section>
+<!-- ================= FAQ ================= -->
+<section class="faq mb-20">
+  <h3 class="text-center mb-20">سوالات متداول</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>آیا می‌توانم بعداً محصول را بازگردانم؟</h4>
+      <p>در صورتی که محصول مطابق توضیحات نباشد، امکان بازگشت وجود دارد.</p>
+    </div>
+    <div class="card">
+      <h4>آیا پرداخت امن است؟</h4>
+      <p>تمام پرداخت‌ها با پروتکل HTTPS و رمزنگاری استاندارد انجام می‌شوند.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>مارکت‌پِرس</h4>
+      <p>تمامی حقوق این وب‌سایت محفوظ است © 2025</p>
+    </div>
+    <div>
+      <h4>لینک‌ها</h4>
+      <a href="index.html">خانه</a><br>
+      <a href="listings.html">فروشگاه</a><br>
+      <a href="#contact">تماس با ما</a>
+    </div>
+    <div>
+      <h4>شبکه‌های اجتماعی</h4>
+      <a href="#">اینستاگرام</a><br>
+      <a href="#">تلگرام</a><br>
+      <a href="#">واتس‌اپ</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

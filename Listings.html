@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه - مارکت‌پِرس</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ================= Header ================= -->
+<header>
+  <h1>مارکت‌پِرس</h1>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="main-nav">
+    <a href="index.html">خانه</a>
+    <a href="listings.html">فروشگاه</a>
+    <a href="checkout.html">پرداخت</a>
+    <a href="#contact">تماس با ما</a>
+  </nav>
+</header>
+
+<script>
+function toggleMenu(){
+  const nav = document.getElementById('main-nav');
+  nav.classList.toggle('active');
+}
+</script>
+<!-- ================= Hero Section ================= -->
+<section class="hero">
+  <h2>فروشگاه وب‌سایت‌های آماده</h2>
+  <p>تمام محصولات با کیفیت بالا، قابل شخصی‌سازی و با حداقل قیمت ۲۰,۰۰۰,۰۰۰ تومان.</p>
+</section>
+<!-- ================= Filters ================= -->
+<section class="filters mb-20">
+  <input type="text" id="search" placeholder="جستجوی محصول..." oninput="filterProducts()">
+  <select id="industry" onchange="filterProducts()">
+    <option value="">همه صنایع</option>
+    <option value="فروشگاهی">فروشگاهی</option>
+    <option value="شرکتی">شرکتی</option>
+    <option value="پرتفولیو">پرتفولیو</option>
+  </select>
+  <select id="sort" onchange="filterProducts()">
+    <option value="newest">جدیدترین</option>
+    <option value="price-high">بیشترین قیمت</option>
+    <option value="price-low">کمترین قیمت</option>
+  </select>
+</section>
+<!-- ================= Product Grid ================= -->
+<section class="featured">
+  <div class="grid" id="product-grid"></div>
+</section>
+<script>
+// داده نمونه محصولات
+const products = [
+  {id:1,title:"سایت فروشگاهی مد",price:35000000,desc:"سایت فروشگاهی حرفه‌ای برای لباس و مد.",industry:"فروشگاهی"},
+  {id:2,title:"وب‌سایت شرکتی SaaS",price:25000000,desc:"وب‌سایت شرکتی برای معرفی محصولات SaaS.",industry:"شرکتی"},
+  {id:3,title:"پرتفولیو آژانس طراحی",price:20000000,desc:"سایتی برای نمایش نمونه‌کار و رزرو جلسات.",industry:"پرتفولیو"},
+  {id:4,title:"سایت فروشگاهی کتاب",price:22000000,desc:"فروشگاه آنلاین کتاب با قابلیت پرداخت ایرانی.",industry:"فروشگاهی"},
+  {id:5,title:"سایت شرکتی استارتاپ",price:28000000,desc:"وب‌سایت شرکتی برای استارتاپ‌ها و معرفی تیم.",industry:"شرکتی"}
+];
+
+// تابع رندر محصولات
+function renderProducts(list){
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = '';
+  list.forEach(p=>{
+    const card = document.createElement('div');
+    card.className='card';
+    card.innerHTML=`<h4>${p.title}</h4><p>${p.desc}</p><p class="price">${p.price.toLocaleString('fa-IR')} تومان</p>
+    <a href="product.html?id=${p.id}" class="btn">مشاهده</a>`;
+    grid.appendChild(card);
+  });
+}
+
+// رندر اولیه
+renderProducts(products);
+
+// فیلتر و جستجو
+function filterProducts(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const industry=document.getElementById('industry').value;
+  const sort=document.getElementById('sort').value;
+
+  let filtered=products.filter(p=>{
+    return p.title.toLowerCase().includes(search) && (industry=="" || p.industry==industry);
+  });
+
+  if(sort=="price-high") filtered.sort((a,b)=>b.price-a.price);
+  else if(sort=="price-low") filtered.sort((a,b)=>a.price-b.price);
+
+  renderProducts(filtered);
+}
+</script>
+<!-- ================= About Section ================= -->
+<section id="about" class="mb-20">
+  <h3 class="text-center mb-20">درباره فروشگاه</h3>
+  <p style="max-width:800px;margin:auto;text-align:center;">
+  این فروشگاه شامل انواع وب‌سایت‌های آماده است که تمامی محصولات حداقل ۲۰,۰۰۰,۰۰۰ تومان دارند و با کیفیت بالا ارائه می‌شوند. می‌توانید محصولات را مشاهده و به راحتی خریداری کنید.
+  </p>
+</section>
+<!-- ================= Call-To-Action ================= -->
+<section class="hero mb-20">
+  <h2>همین حالا سایت مورد نظر خود را انتخاب کنید</h2>
+  <p>با یک خرید ساده، کسب‌وکار دیجیتال خود را راه‌اندازی کنید.</p>
+  <a href="checkout.html?id=1" class="btn">خرید سریع</a>
+</section>
+<!-- ================= Testimonials ================= -->
+<section class="testimonials mb-20">
+  <h3 class="text-center mb-20">نظرات مشتریان</h3>
+  <div class="grid">
+    <div class="card text-center">
+      <p>"محصولات با کیفیت و قابل اعتماد هستند."</p>
+      <h4>- علی رضایی</h4>
+    </div>
+    <div class="card text-center">
+      <p>"پشتیبانی سریع و حرفه‌ای."</p>
+      <h4>- سارا محمدی</h4>
+    </div>
+  </div>
+</section>
+<!-- ================= Contact ================= -->
+<section id="contact" class="mb-20">
+  <h3 class="text-center mb-20">تماس با ما</h3>
+  <form class="checkout-form">
+    <input type="text" placeholder="نام و نام خانوادگی" required>
+    <input type="email" placeholder="ایمیل" required>
+    <textarea placeholder="پیام شما" rows="5" required></textarea>
+    <button type="submit">ارسال پیام</button>
+  </form>
+</section>
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>مارکت‌پِرس</h4>
+      <p>تمامی حقوق این وب‌سایت محفوظ است © 2025</p>
+    </div>
+    <div>
+      <h4>لینک‌ها</h4>
+      <a href="index.html">خانه</a><br>
+      <a href="listings.html">فروشگاه</a><br>
+      <a href="#contact">تماس با ما</a>
+    </div>
+    <div>
+      <h4>شبکه‌های اجتماعی</h4>
+      <a href="#">اینستاگرام</a><br>
+      <a href="#">تلگرام</a><br>
+      <a href="#">واتس‌اپ</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

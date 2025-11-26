@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مارکت‌پِرس - فروش وب‌سایت آماده</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ================= Header ================= -->
+<header>
+  <h1>مارکت‌پِرس</h1>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="main-nav">
+    <a href="index.html">خانه</a>
+    <a href="listings.html">فروشگاه</a>
+    <a href="checkout.html">پرداخت</a>
+    <a href="#contact">تماس با ما</a>
+  </nav>
+</header>
+
+<script>
+function toggleMenu(){
+  const nav = document.getElementById('main-nav');
+  nav.classList.toggle('active');
+}
+</script>
+<!-- ================= Hero Section ================= -->
+<section class="hero">
+  <h2>وب‌سایت‌های آماده فارسی</h2>
+  <p>بهترین وب‌سایت‌های آماده برای فروش، معرفی و افزایش درآمد دیجیتال شما.</p>
+  <a href="listings.html" class="btn">مشاهده محصولات</a>
+</section>
+<!-- ================= Featured Products ================= -->
+<section class="featured">
+  <h3 class="text-center mb-20">محصولات ویژه</h3>
+  <div class="grid" id="featured-grid"></div>
+</section>
+
+<script>
+const products = [
+  {id:1,title:"سایت فروشگاهی مد",price:35000000,desc:"سایت فروشگاهی حرفه‌ای برای لباس و مد.",images:["https://via.placeholder.com/400x250","https://via.placeholder.com/400x250"]},
+  {id:2,title:"وب‌سایت شرکتی SaaS",price:25000000,desc:"وب‌سایت شرکتی برای معرفی محصولات SaaS.",images:["https://via.placeholder.com/400x250","https://via.placeholder.com/400x250"]},
+  {id:3,title:"پرتفولیو آژانس طراحی",price:20000000,desc:"سایتی برای نمایش نمونه‌کار و رزرو جلسات.",images:["https://via.placeholder.com/400x250","https://via.placeholder.com/400x250"]}
+];
+
+const grid = document.getElementById('featured-grid');
+products.forEach(p=>{
+  const card=document.createElement('div');
+  card.className='card';
+  card.innerHTML=`<img src="${p.images[0]}"><h4>${p.title}</h4><p>${p.desc}</p><p class="price">${p.price.toLocaleString('fa-IR')} تومان</p><a href="product.html?id=${p.id}" class="btn">مشاهده</a>`;
+  grid.appendChild(card);
+});
+</script>
+<!-- ================= About Section ================= -->
+<section id="about" class="mb-20">
+  <h3 class="text-center mb-20">درباره مارکت‌پِرس</h3>
+  <p style="max-width:800px;margin:auto;text-align:center;">
+  مارکت‌پِرس بستری پیشرفته برای فروش وب‌سایت‌های آماده و حرفه‌ای است. تمام محصولات با کیفیت بالا و قابل شخصی‌سازی ارائه می‌شوند و شما می‌توانید با خرید هر محصول، کسب‌وکار دیجیتال خود را به سرعت راه‌اندازی کنید.
+  </p>
+</section>
+<!-- ================= Features Section ================= -->
+<section class="features mb-20">
+  <div class="grid">
+    <div class="card text-center">
+      <h4>محصولات حرفه‌ای</h4>
+      <p>تمام وب‌سایت‌ها با استانداردهای روز طراحی شده‌اند.</p>
+    </div>
+    <div class="card text-center">
+      <h4>پشتیبانی ویژه</h4>
+      <p>پشتیبانی و مشاوره رایگان برای خریداران فراهم است.</p>
+    </div>
+    <div class="card text-center">
+      <h4>سفارشی‌سازی آسان</h4>
+      <p>قابلیت تغییر محتوا و طراحی مطابق نیاز شما.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= Portfolio / Carousel ================= -->
+<section class="portfolio mb-20">
+  <h3 class="text-center mb-20">نمونه وب‌سایت‌ها</h3>
+  <div class="carousel">
+    <div class="carousel-track" id="carousel-track">
+      <div class="carousel-slide"><img src="https://via.placeholder.com/600x350" alt="نمونه 1"></div>
+      <div class="carousel-slide"><img src="https://via.placeholder.com/600x350" alt="نمونه 2"></div>
+      <div class="carousel-slide"><img src="https://via.placeholder.com/600x350" alt="نمونه 3"></div>
+    </div>
+    <button class="carousel-btn left" onclick="prevSlide()">‹</button>
+    <button class="carousel-btn right" onclick="nextSlide()">›</button>
+  </div>
+</section>
+
+<script>
+let currentSlide=0;
+const track=document.getElementById('carousel-track');
+function showSlide(index){
+  const total=track.children.length;
+  if(index>=total) currentSlide=0;
+  else if(index<0) currentSlide=total-1;
+  else currentSlide=index;
+  track.style.transform=`translateX(-${currentSlide*100}%)`;
+}
+function nextSlide(){ showSlide(currentSlide+1); }
+function prevSlide(){ showSlide(currentSlide-1); }
+</script>
+<!-- ================= Testimonials ================= -->
+<section class="testimonials mb-20">
+  <h3 class="text-center mb-20">نظرات مشتریان</h3>
+  <div class="grid">
+    <div class="card text-center">
+      <p>"خرید از مارکت‌پِرس تجربه‌ای فوق‌العاده بود، سایت آماده با کیفیت عالی!"</p>
+      <h4>- علی رضایی</h4>
+    </div>
+    <div class="card text-center">
+      <p>"وب‌سایت آماده‌ای که خریدم کاملاً قابل شخصی‌سازی بود و سریع آماده شد."</p>
+      <h4>- سارا محمدی</h4>
+    </div>
+    <div class="card text-center">
+      <p>"پشتیبانی سریع و حرفه‌ای باعث شد بدون دردسر سایت خود را راه‌اندازی کنم."</p>
+      <h4>- مهدی نادری</h4>
+    </div>
+  </div>
+</section>
+<!-- ================= FAQ ================= -->
+<section class="faq mb-20">
+  <h3 class="text-center mb-20">سوالات متداول</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>چگونه محصول را خریداری کنم؟</h4>
+      <p>کافی است روی دکمه "مشاهده" کلیک کنید و سپس فرم پرداخت را پر کنید.</p>
+    </div>
+    <div class="card">
+      <h4>آیا می‌توانم طراحی را تغییر دهم؟</h4>
+      <p>بله، همه محصولات قابلیت شخصی‌سازی کامل دارند.</p>
+    </div>
+    <div class="card">
+      <h4>حداقل قیمت هر محصول چقدر است؟</h4>
+      <p>تمام وب‌سایت‌ها حداقل ۲۰,۰۰۰,۰۰۰ تومان قیمت دارند.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= Contact ================= -->
+<section id="contact" class="mb-20">
+  <h3 class="text-center mb-20">تماس با ما</h3>
+  <form class="checkout-form">
+    <input type="text" placeholder="نام و نام خانوادگی" required>
+    <input type="email" placeholder="ایمیل" required>
+    <input type="text" placeholder="شماره تلفن" required>
+    <textarea placeholder="پیام شما" rows="5" required></textarea>
+    <button type="submit">ارسال پیام</button>
+  </form>
+</section>
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>مارکت‌پِرس</h4>
+      <p>تمامی حقوق این وب‌سایت محفوظ است © 2025</p>
+    </div>
+    <div>
+      <h4>لینک‌ها</h4>
+      <a href="index.html">خانه</a><br>
+      <a href="listings.html">فروشگاه</a><br>
+      <a href="#contact">تماس با ما</a>
+    </div>
+    <div>
+      <h4>شبکه‌های اجتماعی</h4>
+      <a href="#">اینستاگرام</a><br>
+      <a href="#">تلگرام</a><br>
+      <a href="#">واتس‌اپ</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

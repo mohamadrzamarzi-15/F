@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "سایت فروشگاهی مد",
+    "desc": "سایت فروشگاهی حرفه‌ای برای لباس و مد.",
+    "price": 35000000,
+    "industry": "فروشگاهی",
+    "images": ["https://via.placeholder.com/600x350","https://via.placeholder.com/600x350"]
+  },
+  {
+    "id": 2,
+    "title": "وب‌سایت شرکتی SaaS",
+    "desc": "وب‌سایت شرکتی برای معرفی محصولات SaaS.",
+    "price": 25000000,
+    "industry": "شرکتی",
+    "images": ["https://via.placeholder.com/600x350","https://via.placeholder.com/600x350"]
+  },
+  {
+    "id": 3,
+    "title": "پرتفولیو آژانس طراحی",
+    "desc": "سایتی برای نمایش نمونه‌کار و رزرو جلسات.",
+    "price": 20000000,
+    "industry": "پرتفولیو",
+    "images": ["https://via.placeholder.com/600x350","https://via.placeholder.com/600x350"]
+  }
+]

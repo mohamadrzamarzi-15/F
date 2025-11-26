@@ -1,0 +1,12 @@
+[
+  {
+    "order_id": 1,
+    "product_id": 1,
+    "name": "علی رضایی",
+    "email": "ali@example.com",
+    "phone": "09123456789",
+    "amount": 35000000,
+    "gateway": "zarinpal",
+    "status": "پرداخت موفق"
+  }
+]
